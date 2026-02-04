@@ -1,0 +1,138 @@
+# ClipVoice Configuration Example
+# Copy this file to your config directory and rename to config.toml
+#
+# Linux: ~/.config/clipvoice/config.toml
+# macOS: ~/Library/Application Support/clipvoice/config.toml
+# Windows: %LOCALAPPDATA%/clipvoice/config.toml
+
+[model]
+# STT engine to use: "whisper", "canary", "parakeet", or "faster-whisper"
+engine = "whisper"
+
+# Model name/path - Choose based on your needs:
+#
+# ════════════════════════════════════════════════════════════════════════════════
+# WHISPER MODELS (Recommended - Easy setup, no NeMo required)
+# ════════════════════════════════════════════════════════════════════════════════
+# engine = "whisper"
+#
+# Best for beginners:
+# - "openai/whisper-medium"           ⭐ RECOMMENDED - Best balance of speed/accuracy
+# - "openai/whisper-small"            Faster, lower accuracy, good for quick tasks
+# - "openai/whisper-base"             Very fast, basic accuracy, low resource usage
+# - "openai/whisper-tiny"             Fastest, lowest accuracy, minimal resources
+#
+# Best accuracy (slower):
+# - "openai/whisper-large-v3"         Best accuracy, 99+ languages, GPU recommended
+# - "openai/whisper-large-v3-turbo"   Faster than v3, nearly same accuracy
+# - "openai/whisper-large-v2"         Previous version, still excellent
+#
+# Optimized Distil-Whisper (6x faster):
+# - "distil-whisper/distil-large-v3"  Best speed/accuracy, highly recommended
+# - "distil-whisper/distil-large-v2"  Previous version
+# - "distil-whisper/distil-medium.en" English-only, very fast
+# - "distil-whisper/distil-small.en"  English-only, faster
+#
+# ════════════════════════════════════════════════════════════════════════════════
+# NVIDIA CANARY MODELS (Best Accuracy - Requires NeMo)
+# ════════════════════════════════════════════════════════════════════════════════
+# engine = "canary"
+# Installation: poetry install --with nemo && ./fix_nemo_deps.sh
+#
+# - "nvidia/canary-1b"                State-of-the-art, 4 langs (en/de/fr/es) + translation
+# - "nvidia/canary-1b-v2"             Enhanced, 25 European languages
+# - "nvidia/canary-1b-flash"          Faster variant, slightly lower accuracy
+# - "nvidia/canary-qwen-2.5b"         Largest, best accuracy, English only
+# - "nvidia/canary-180m-flash"        Smallest, fastest, 182M params
+#
+# ════════════════════════════════════════════════════════════════════════════════
+# NVIDIA PARAKEET MODELS (Fast & Accurate - Requires NeMo)
+# ════════════════════════════════════════════════════════════════════════════════
+# engine = "parakeet"
+# Installation: poetry install --with nemo && ./fix_nemo_deps.sh
+#
+# - "nvidia/parakeet-tdt-1.1b"        1.1B params, excellent accuracy
+# - "nvidia/parakeet-tdt-0.6b"        600M params, good balance
+# - "nvidia/parakeet-tdt-0.6b-v3"     Enhanced 600M variant
+#
+# ════════════════════════════════════════════════════════════════════════════════
+# FASTER-WHISPER MODELS (Optimized C++ - Fast inference)
+# ════════════════════════════════════════════════════════════════════════════════
+# engine = "faster-whisper"
+# Installation: poetry install --with ml
+#
+# - "large-v3"                        Best accuracy
+# - "medium"                          Good balance
+# - "small"                           Fast, decent accuracy
+# - "base"                            Very fast
+# - "tiny"                            Fastest
+#
+# ════════════════════════════════════════════════════════════════════════════════
+
+model_name = "openai/whisper-medium"
+
+[audio]
+# Sample rate in Hz (16000 recommended for most STT models)
+sample_rate = 16000
+
+# Minimum recording duration in seconds (prevents accidental taps)
+min_recording_duration = 0.5
+
+# Voice activity detection - silence threshold (0.0 to 1.0)
+silence_threshold = 0.01
+
+# Duration of silence (in seconds) before auto-stopping recording
+silence_duration = 1.0
+
+[hotkey]
+# Global hotkey combination for push-to-talk
+# Format: <modifier>+<key>
+# Modifiers: ctrl, shift, alt, cmd (macOS), meta
+# Examples:
+#   - "<ctrl>+<shift>+<space>"
+#   - "<alt>+<space>"
+#   - "<cmd>+<shift>+v"  (macOS)
+combination = "<ctrl>+<shift>+<space>"
+
+[language]
+# Primary language code (ISO 639-1)
+# Examples: "en", "es", "fr", "de", "zh", "ja", etc.
+code = "en"
+
+# Enable automatic language detection (may reduce accuracy)
+auto_detect = false
+
+[clipboard]
+# Automatically paste after transcription
+auto_paste = false
+
+# Text processing options
+[clipboard.processing]
+# Remove extra whitespace
+trim_whitespace = true
+
+# Ensure proper capitalization of first letter
+auto_capitalize = true
+
+# Add period at end if missing
+add_period = false
+
+[ui]
+# Enable system notifications
+enable_notifications = true
+
+# Show text preview in notifications (max 100 characters)
+show_preview = true
+
+# Visual feedback during recording
+show_recording_indicator = true
+
+[performance]
+# Preload model on startup (faster first transcription, slower startup)
+preload_model = true
+
+# Enable CUDA/GPU acceleration if available
+use_gpu = true
+
+# Number of CPU threads for inference (0 = auto)
+num_threads = 0
